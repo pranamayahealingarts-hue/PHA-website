@@ -4,53 +4,39 @@ const nav    = document.getElementById('main-nav');
 
 if (toggle && nav) {
   toggle.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', nav.classList.contains('open'));
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
   });
-}
 
-/* ── Mobile dropdown toggles ── */
-document.querySelectorAll('.has-dropdown > a').forEach(link => {
-  link.addEventListener('click', e => {
-    if (window.innerWidth <= 860) {
-      e.preventDefault();
-      link.parentElement.classList.toggle('open');
+  document.addEventListener('click', e => {
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
     }
   });
-});
 
-/* ── Close nav on outside click ── */
-document.addEventListener('click', e => {
-  if (nav && !nav.contains(e.target) && !toggle.contains(e.target)) {
-    nav.classList.remove('open');
-  }
-});
-
-/* ── Close nav on resize to desktop ── */
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 860 && nav) {
-    nav.classList.remove('open');
-  }
-});
-
-/* ── Sticky header shadow ── */
-const header = document.querySelector('.site-header');
-if (header) {
-  window.addEventListener('scroll', () => {
-    header.style.boxShadow = window.scrollY > 10
-      ? '0 2px 12px rgba(0,0,0,0.1)'
-      : '0 1px 4px rgba(0,0,0,0.07)';
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
   });
 }
 
-/* ── Basic contact form prevent default (replace with real handler) ── */
+/* ── Pre-select the interest on the booking form (book.html?for=coaching) ── */
+const interest = document.getElementById('interest');
+if (interest) {
+  const wanted = new URLSearchParams(location.search).get('for');
+  if (wanted && interest.querySelector(`option[value="${wanted}"]`)) interest.value = wanted;
+}
+
+/* ── Contact form placeholder handler (replace with a real form service) ── */
 const form = document.querySelector('.contact-form');
-if (form) {
+if (form && form.getAttribute('action') === '#') {
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const btn = form.querySelector('.btn-submit');
-    btn.textContent = 'Verzonden ✓';
-    btn.style.background = '#4d8f87';
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sent — thank you';
     btn.disabled = true;
   });
 }
