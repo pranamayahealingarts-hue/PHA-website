@@ -351,14 +351,14 @@ em { font-style: italic; }
 .steps li {
   counter-increment: s;
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 64px 1fr;
   gap: 8px 20px;
   padding: 28px 0;
   border-top: 1px solid var(--rule);
 }
 .steps li:last-child { border-bottom: 1px solid var(--rule); }
 .steps li::before {
-  content: counter(s);
+  content: counter(s, decimal-leading-zero) '.';
   font-family: var(--serif);
   font-size: 2rem;
   line-height: 1;
