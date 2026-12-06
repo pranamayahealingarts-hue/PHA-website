@@ -461,13 +461,15 @@ em { font-style: italic; }
 /* ================================================================
    CREDENTIALS (About)
    ================================================================ */
-.cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.cred-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
 .cred {
   padding: 34px 30px;
   border-right: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   background: var(--white);
 }
+.cred { grid-column: span 2; }
+.cred:nth-child(4):nth-last-child(2), .cred:nth-child(5):last-child { grid-column: span 3; }
 .cred .eyebrow { margin-bottom: 10px; color: var(--gold); }
 .cred h3 { font-size: 1.25rem; margin-bottom: 8px; }
 .cred p { font-size: 1rem; }
@@ -681,6 +683,8 @@ em { font-style: italic; }
   .distinctions li:last-child:nth-child(odd) { max-width: none; }
   .story-grid, .book-options, .facts { grid-template-columns: 1fr; }
   .cred-grid { grid-template-columns: 1fr 1fr; }
+  .cred, .cred:nth-child(4):nth-last-child(2) { grid-column: auto; }
+  .cred:nth-child(5):last-child { grid-column: 1 / -1; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
@@ -701,6 +705,7 @@ em { font-style: italic; }
   .credentials-strip li { padding: 2px 0; }
   .pair-card, .story, .book-option { padding: 34px 26px; }
   .cred-grid { grid-template-columns: 1fr; }
+  .cred:nth-child(5):last-child { grid-column: auto; }
   .form-row { grid-template-columns: 1fr; }
   .essay-list a { grid-template-columns: 1fr; gap: 10px; }
   .footer-grid { grid-template-columns: 1fr; }
