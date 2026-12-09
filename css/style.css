@@ -344,6 +344,17 @@ em { font-style: italic; }
 .distinctions p { font-size: 1.05rem; }
 .distinctions li:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 36px); }
 
+.distinctions--plain li { padding-left: 0; }
+.distinctions--plain li::before { content: none; }
+
+/* Under My Hands page */
+.page-intro .intro-detail { max-width: 40em; margin-top: 20px; }
+.intro-note { font-style: italic; color: var(--muted); margin-top: 20px; }
+.ideas li { align-items: baseline; }
+.ideas p { font-family: var(--serif); font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
+.practice-note { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.practice-note p { margin-bottom: 10px; font-size: 1.02rem; }
+
 /* ================================================================
    STEPS (what happens in a session)
    ================================================================ */
