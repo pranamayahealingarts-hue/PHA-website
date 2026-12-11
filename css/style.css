@@ -266,6 +266,7 @@ em { font-style: italic; }
 .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: start; }
 .split--even { grid-template-columns: 1fr 1fr; }
 .split h2 { position: sticky; top: calc(var(--header-h) + 40px); }
+.split--static h2, .split--static .split-aside { position: static !important; top: auto; }
 .split-aside { position: sticky; top: calc(var(--header-h) + 40px); }
 .split-aside .eyebrow { font-size: 0.72rem; line-height: 1.4; }
 .pull {
