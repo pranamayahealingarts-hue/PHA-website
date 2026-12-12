@@ -266,8 +266,8 @@ em { font-style: italic; }
 }
 
 /* ── Home: WHY statement ── */
-.why { text-align: center; padding: 120px 0; }
-.why-mark { width: 64px; height: auto; display: block; margin: 0 auto 36px; }
+.section.why { text-align: center; padding: 76px 0; }
+.why-mark { width: 56px; height: auto; display: block; margin: 0 auto 24px; }
 .why-statement {
   font-family: var(--serif);
   font-size: clamp(1.6rem, 2.9vw, 2.3rem);
@@ -361,7 +361,7 @@ em { font-style: italic; }
 .split--even { grid-template-columns: 1fr 1fr; }
 .split h2 { position: sticky; top: calc(var(--header-h) + 40px); }
 .split--static h2, .split--static .split-aside { position: static !important; top: auto; }
-@media (max-width: 600px) { .why { padding: 80px 0; } .why-mark { width: 52px; margin-bottom: 28px; } }
+@media (max-width: 600px) { .section.why { padding: 56px 0; } .why-mark { width: 46px; margin-bottom: 20px; } .why-statement { font-size: 1.45rem; } }
 .split-aside { position: sticky; top: calc(var(--header-h) + 40px); }
 .split-aside .eyebrow { font-size: 0.72rem; line-height: 1.4; }
 .pull {
