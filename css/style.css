@@ -340,6 +340,18 @@ em { font-style: italic; }
   .credentials span { font-size: 0.74rem; }
 }
 
+/* ── Home: discreet booking invitation ── */
+.book-invite { padding: 40px 0; border-top: 1px solid var(--rule); text-align: center; }
+.book-invite p { font-size: 1.1rem; color: var(--text); }
+.book-invite-lead { font-style: italic; color: var(--ink); margin-right: 6px; }
+.book-invite-sep { color: var(--gold); margin: 0 10px; }
+@media (max-width: 600px) {
+  .book-invite { padding: 32px 0; }
+  .book-invite-lead { display: block; margin: 0 0 6px; }
+  .book-invite-sep { display: none; }
+  .book-invite a:first-of-type::after { content: ''; display: block; }
+}
+
 /* ================================================================
    PAGE INTRO (sub-pages)
    ================================================================ */
